@@ -24,4 +24,4 @@ Con Docker: `docker build -t horarios-solver .` y publicar el puerto 8000.
 
 ## Estado
 
-El modelo CP-SAT (`solver/model.py`) todavía no se ha ejecutado: se escribió en un entorno sin ortools. El esquema, las revisiones previas, el verificador y la API sí tienen pruebas que pasan. Antes de usarlo, instalar las dependencias y correr `python -m pytest`.
+El modelo CP-SAT se probó con ortools 9.15: el colegio de `examples/colegio_demo.json` (2 grupos, 3 docentes, 26 horas) se resuelve de forma óptima en menos de un segundo y el verificador no encuentra violaciones. Aún no se ha probado con un colegio completo (decenas de grupos y docentes), donde conviene medir tiempos y ajustar `time_limit_seconds`.

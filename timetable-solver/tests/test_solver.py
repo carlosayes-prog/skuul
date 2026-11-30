@@ -31,7 +31,12 @@ def test_demo_school_is_solved_without_violations():
 
 def test_solver_picks_the_only_available_candidate():
     payload = tiny_payload()
-    payload["teachers"][0] = {"id": "t1", "unavailable": {"1": ["*"], "2": ["*"]}}
+    payload["teachers"] = [
+        {"id": "t1", "unavailable": {"1": ["*"], "2": ["*"]}},
+        {"id": "t2"},
+        {"id": "t3"},
+    ]
+    payload["requirements"][0]["teacher_ids"] = ["t3"]
     payload["requirements"][1]["teacher_ids"] = ["t1", "t2"]
 
     problem = Problem.model_validate(payload)
