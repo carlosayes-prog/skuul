@@ -1,0 +1,144 @@
+{
+  "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "start": "07:00",
+      "end": "07:45"
+    },
+    {
+      "id": "b2",
+      "start": "07:45",
+      "end": "08:30"
+    },
+    {
+      "id": "b3",
+      "start": "08:30",
+      "end": "09:15"
+    },
+    {
+      "id": "r1",
+      "start": "09:15",
+      "end": "09:35",
+      "kind": "break"
+    },
+    {
+      "id": "b4",
+      "start": "09:35",
+      "end": "10:20"
+    },
+    {
+      "id": "b5",
+      "start": "10:20",
+      "end": "11:05"
+    },
+    {
+      "id": "b6",
+      "start": "11:05",
+      "end": "11:50"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "7mo A"
+    },
+    {
+      "id": "g2",
+      "name": "7mo B"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "t1",
+      "name": "Ana",
+      "max_per_day": 4
+    },
+    {
+      "id": "t2",
+      "name": "Luis"
+    },
+    {
+      "id": "t3",
+      "name": "Marta",
+      "unavailable": {
+        "5": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "g1-mat",
+      "group_id": "g1",
+      "subject_id": "matematicas",
+      "periods_per_week": 5,
+      "max_per_day": 1,
+      "teacher_ids": [
+        "t1"
+      ]
+    },
+    {
+      "id": "g1-esp",
+      "group_id": "g1",
+      "subject_id": "espanol",
+      "periods_per_week": 5,
+      "max_per_day": 1,
+      "teacher_ids": [
+        "t2"
+      ]
+    },
+    {
+      "id": "g1-cie",
+      "group_id": "g1",
+      "subject_id": "ciencias",
+      "periods_per_week": 3,
+      "max_per_day": 2,
+      "double_blocks": 1,
+      "teacher_ids": [
+        "t3"
+      ]
+    },
+    {
+      "id": "g2-mat",
+      "group_id": "g2",
+      "subject_id": "matematicas",
+      "periods_per_week": 5,
+      "max_per_day": 1,
+      "teacher_ids": [
+        "t1"
+      ]
+    },
+    {
+      "id": "g2-esp",
+      "group_id": "g2",
+      "subject_id": "espanol",
+      "periods_per_week": 5,
+      "max_per_day": 1,
+      "teacher_ids": [
+        "t2"
+      ]
+    },
+    {
+      "id": "g2-cie",
+      "group_id": "g2",
+      "subject_id": "ciencias",
+      "periods_per_week": 3,
+      "max_per_day": 2,
+      "double_blocks": 1,
+      "teacher_ids": [
+        "t3"
+      ]
+    }
+  ],
+  "options": {
+    "time_limit_seconds": 20
+  }
+}
