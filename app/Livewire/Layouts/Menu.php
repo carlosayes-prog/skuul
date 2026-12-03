@@ -258,6 +258,13 @@ class Menu extends Component
             ],
             [
                 'type' => 'menu-item',
+                'text' => 'Generate timetables',
+                'icon' => 'list-checks',
+                'route' => 'timetable-generator.index',
+                'visible' => !$user->isParentPortalOnly() && $user->can('generate timetable'),
+            ],
+            [
+                'type' => 'menu-item',
                 'text' => 'Attendance',
                 'icon' => 'clipboard-check',
                 'route' => 'attendance.register',

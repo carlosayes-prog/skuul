@@ -51,6 +51,7 @@ use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\SyllabusController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\TimetableController;
+use App\Http\Controllers\TimetableGeneratorController;
 use App\Http\Middleware\ResolveDomainContext;
 use App\Http\Middleware\SetActiveAcademicPeriod;
 use App\Http\Middleware\SetActiveSchool;
@@ -323,6 +324,11 @@ Route::middleware('auth', 'verified', 'App\Http\Middleware\EnsureAccountIsActive
                 Route::resource('syllabi', SyllabusController::class);
 
                 Route::get('timetables/week', [TimetableController::class, 'week'])->name('timetables.week');
+
+                Route::get('timetables/generate', [TimetableGeneratorController::class, 'index'])->middleware('can:generate timetable')->name('timetable-generator.index');
+                Route::get('timetables/blocks', [TimetableGeneratorController::class, 'blocks'])->middleware('can:manage timetable rules')->name('timetable-blocks.index');
+                Route::get('timetables/teacher-rules', [TimetableGeneratorController::class, 'teacherRules'])->middleware('can:manage timetable rules')->name('timetable-teacher-rules.index');
+                Route::get('timetables/offering-rules', [TimetableGeneratorController::class, 'offeringRules'])->middleware('can:manage timetable rules')->name('timetable-offering-rules.index');
                 Route::resource('timetables', TimetableController::class)->except(['store', 'update']);
                 Route::resource('custom-timetable-items', CustomTimetableItemController::class)->except(['store', 'update', 'destroy']);
 
