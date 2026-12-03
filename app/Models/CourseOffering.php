@@ -40,6 +40,8 @@ class CourseOffering extends Model
         'academic_level_id',
         'roster_mode',
         'planned_periods_per_week',
+        'max_periods_per_day',
+        'double_periods',
         'capacity',
     ];
 
@@ -58,6 +60,8 @@ class CourseOffering extends Model
         'status' => CourseOfferingStatus::class,
         'roster_mode' => RosterMode::class,
         'planned_periods_per_week' => 'integer',
+        'max_periods_per_day' => 'integer',
+        'double_periods' => 'integer',
         'capacity' => 'integer',
     ];
 

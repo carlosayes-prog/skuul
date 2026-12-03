@@ -87,3 +87,12 @@ def test_class_slots_skip_breaks_and_respect_group_blocks():
         (2, "b1"), (2, "b2"), (2, "b3"), (2, "b4"),
     ]
     assert problem.adjacent_pairs(1, "g1") == [("b1", "b2"), ("b3", "b4")]
+
+
+def test_requirements_with_one_key_must_share_their_candidates():
+    payload = tiny_payload()
+    payload["requirements"][0]["teacher_key"] = "oferta-1"
+    payload["requirements"][1]["teacher_key"] = "oferta-1"
+
+    with pytest.raises(ValidationError, match="mismos docentes"):
+        Problem.model_validate(payload)

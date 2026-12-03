@@ -77,6 +77,15 @@ def violations(problem: Problem, lessons: list[Lesson]) -> list[str]:
         if req.double_blocks > 0 and _count_doubles(problem, req.group_id, placed) < req.double_blocks:
             found.append(f"{req.id}: exige {req.double_blocks} bloques dobles y no los tiene.")
 
+    teachers_by_key: dict[str, set[str]] = defaultdict(set)
+    for req in problem.requirements:
+        if req.teacher_key is not None:
+            teachers_by_key[req.teacher_key].update(lesson.teacher_id for lesson in by_requirement.get(req.id, []))
+
+    for key, teachers in teachers_by_key.items():
+        if len(teachers) > 1:
+            found.append(f"Los requisitos con teacher_key {key} tienen más de un docente.")
+
     return found
 
 

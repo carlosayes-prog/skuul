@@ -50,6 +50,8 @@ def solve(problem: Problem) -> Solution:
         _add_teacher_choice(model, problem, req, cells, x, teacher_terms, chosen)
         _add_double_blocks(model, problem, req, x)
 
+    _tie_teacher_keys(model, problem, chosen)
+
     group_requirements: dict[str, list] = defaultdict(list)
     for req in problem.requirements:
         group_requirements[req.group_id].append(req)
@@ -147,6 +149,20 @@ def _add_teacher_choice(model, problem, req, cells, x, teacher_terms, chosen) ->
             if blocked:
                 model.add(with_teacher == 0)
             teacher_terms[teacher_id, day, block_id].append(with_teacher)
+
+
+def _tie_teacher_keys(model, problem, chosen) -> None:
+    """Obliga a que los requisitos con la misma teacher_key usen el mismo docente."""
+    by_key: dict[str, list] = defaultdict(list)
+    for req in problem.requirements:
+        if req.teacher_key is not None and len(req.teacher_ids) > 1:
+            by_key[req.teacher_key].append(req)
+
+    for requirements in by_key.values():
+        first = requirements[0]
+        for other in requirements[1:]:
+            for teacher_id in first.teacher_ids:
+                model.add(chosen[first.id, teacher_id] == chosen[other.id, teacher_id])
 
 
 def _add_double_blocks(model, problem, req, x) -> None:

@@ -78,6 +78,9 @@ class Requirement(BaseModel):
     # de periods_per_week).
     double_blocks: int = Field(default=0, ge=0)
     teacher_ids: list[str] = Field(min_length=1)
+    # Los requisitos con la misma clave (por ejemplo, la misma oferta de curso en
+    # varias secciones) comparten docente y deben tener los mismos candidatos.
+    teacher_key: str | None = None
 
 
 class Weights(BaseModel):
@@ -158,6 +161,14 @@ class Problem(BaseModel):
                 raise ValueError(f"{req.id}: docente desconocido")
             if len(set(req.teacher_ids)) != len(req.teacher_ids):
                 raise ValueError(f"{req.id}: teacher_ids repetidos")
+
+        pools: dict[str, set[str]] = {}
+        for req in self.requirements:
+            if req.teacher_key is None:
+                continue
+            pool = set(req.teacher_ids)
+            if pools.setdefault(req.teacher_key, pool) != pool:
+                raise ValueError(f"{req.id}: los requisitos con teacher_key {req.teacher_key} deben tener los mismos docentes")
 
         return self
 

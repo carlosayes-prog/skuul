@@ -165,6 +165,11 @@ enum AuditAction: string
      */
     case TimetableRevised = 'timetable.revised';
 
+    /**
+     * Draft timetables were generated from the school's timetable rules.
+     */
+    case TimetableGenerated = 'timetable.generated';
+
     case TimetableSubstitutionCreated = 'timetable.substitution_created';
 
     /**
@@ -750,6 +755,7 @@ enum AuditAction: string
             self::TimetablePublished => 'Timetable published',
             self::TimetableArchived => 'Timetable archived',
             self::TimetableRevised => 'Timetable revision started',
+            self::TimetableGenerated => 'Timetables generated',
             self::TimetableSubstitutionCreated => 'Timetable substitution created',
             self::TimetableSubstitutionWithdrawn => 'Timetable substitution withdrawn',
             self::LedgerTransactionPosted => 'Ledger entry posted',

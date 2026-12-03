@@ -59,3 +59,22 @@ def test_same_teacher_cannot_serve_two_groups_in_one_block():
 
     # 8 horas del mismo docente en 4 bloques: imposible aunque cada grupo quepa.
     assert solution.status == "infeasible"
+
+
+def test_requirements_sharing_a_teacher_key_get_the_same_teacher():
+    payload = tiny_payload()
+    payload["groups"] = [{"id": "g1"}, {"id": "g2"}]
+    payload["teachers"] = [{"id": "t1"}, {"id": "t2"}]
+    payload["requirements"] = [
+        {"id": "a", "group_id": "g1", "subject_id": "s", "periods_per_week": 2, "max_per_day": 1,
+         "teacher_ids": ["t1", "t2"], "teacher_key": "oferta-1"},
+        {"id": "b", "group_id": "g2", "subject_id": "s", "periods_per_week": 2, "max_per_day": 1,
+         "teacher_ids": ["t1", "t2"], "teacher_key": "oferta-1"},
+    ]
+
+    problem = Problem.model_validate(payload)
+    solution = solve(problem)
+
+    assert solution.status in ("optimal", "feasible")
+    assert len({lesson.teacher_id for lesson in solution.lessons}) == 1
+    assert violations(problem, solution.lessons) == []

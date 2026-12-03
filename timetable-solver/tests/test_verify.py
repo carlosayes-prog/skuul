@@ -82,3 +82,22 @@ def test_teacher_in_two_groups_at_once_is_reported():
     found = violations(problem, lessons)
 
     assert any("está en 2 grupos a la vez" in message for message in found)
+
+
+def test_two_teachers_under_one_teacher_key_are_reported():
+    problem = tiny_problem(
+        requirements=[
+            {"id": "a", "group_id": "g1", "subject_id": "s", "periods_per_week": 1,
+             "teacher_ids": ["t1", "t2"], "teacher_key": "k"},
+            {"id": "b", "group_id": "g1", "subject_id": "s", "periods_per_week": 1,
+             "teacher_ids": ["t1", "t2"], "teacher_key": "k"},
+        ],
+    )
+    from solver.schema import Lesson
+
+    lessons = [
+        Lesson(requirement_id="a", group_id="g1", subject_id="s", teacher_id="t1", day=1, block_id="b1"),
+        Lesson(requirement_id="b", group_id="g1", subject_id="s", teacher_id="t2", day=1, block_id="b2"),
+    ]
+
+    assert any("teacher_key k" in message for message in violations(problem, lessons))

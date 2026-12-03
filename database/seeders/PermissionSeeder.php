@@ -333,6 +333,14 @@ class PermissionSeeder extends Seeder
             'name' => 'delete custom timetable item',
         ]);
 
+        // timetable generator
+        Permission::firstOrCreate([
+            'name' => 'generate timetable',
+        ]);
+        Permission::firstOrCreate([
+            'name' => 'manage timetable rules',
+        ]);
+
         // exam permissions
         Permission::firstOrCreate([
             'name' => 'create exam',
@@ -855,6 +863,8 @@ class PermissionSeeder extends Seeder
             'read custom timetable item',
             'update custom timetable item',
             'delete custom timetable item',
+            'generate timetable',
+            'manage timetable rules',
             'create exam',
             'read exam',
             'update exam',
