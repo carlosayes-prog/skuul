@@ -57,6 +57,20 @@ services:
             test: ["CMD", "redis-cli", "ping"]
             retries: 3
             timeout: 5s
+    timetable-solver:
+        build:
+            context: ./timetable-solver
+        image: skuul/timetable-solver
+        environment:
+            SOLVER_TOKEN: '${TIMETABLE_SOLVER_TOKEN:-}'
+        ports:
+            - '${FORWARD_SOLVER_PORT:-8000}:8000'
+        networks:
+            - sail
+        healthcheck:
+            test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+            retries: 3
+            timeout: 5s
     mailhog:
         image: 'mailhog/mailhog:latest'
         ports:
