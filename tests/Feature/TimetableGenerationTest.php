@@ -175,11 +175,14 @@ class TimetableGenerationTest extends TestCase
         $this->lessonBlock('08:00', '08:45');
         $this->fakeSolver(['status' => 'infeasible', 'lessons' => [], 'metrics' => [], 'diagnostics' => ['Not enough periods.']]);
 
+        $before = Timetable::query()->count();
+
         $run = app(GenerateTimetables::class)->generate($period, TeacherSelectionMode::FixedAssignments, 10, $this->admin());
 
         $this->assertSame(TimetableGenerationStatus::Infeasible, $run->status);
         $this->assertContains('Not enough periods.', $run->diagnostics);
-        $this->assertSame(0, Timetable::query()->count());
+        $this->assertSame([], $run->timetable_ids);
+        $this->assertSame($before, Timetable::query()->count());
     }
 
     public function test_an_unreachable_solver_keeps_a_failed_run_and_says_so(): void
