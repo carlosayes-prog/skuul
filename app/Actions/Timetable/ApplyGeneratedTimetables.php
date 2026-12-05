@@ -79,6 +79,7 @@ class ApplyGeneratedTimetables
         }
 
         $created = 0;
+        $withOtherLeads = [];
 
         foreach ($chosen as $offeringId => $teacherId) {
             $offering = CourseOffering::query()->with('subject')->findOrFail($offeringId);
@@ -105,8 +106,16 @@ class ApplyGeneratedTimetables
             }
 
             if ($others) {
-                $warnings[] = "{$offering->qualifiedName()} still has another lead teacher. Review who leads it.";
+                $withOtherLeads[$offering->qualifiedName()] = ($withOtherLeads[$offering->qualifiedName()] ?? 0) + 1;
             }
+        }
+
+        if ($withOtherLeads !== []) {
+            $warnings[] = sprintf(
+                '%d offerings still have another lead teacher. Review who leads them: %s.',
+                array_sum($withOtherLeads),
+                implode(', ', array_keys($withOtherLeads)),
+            );
         }
 
         return $created;
