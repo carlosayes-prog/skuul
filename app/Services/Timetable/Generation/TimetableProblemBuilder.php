@@ -258,6 +258,9 @@ class TimetableProblemBuilder
     /**
      * Decide who can teach an offering under the chosen mode.
      *
+     * Lead teachers the offering already has are the only candidates in the
+     * modes that keep them. When it has several, the solver picks one of them.
+     *
      * @param  array<int, array<int, int>>  $assigned
      * @param  array<int, array<int, int>>  $eligible
      * @param  array<int, string>  $warnings
@@ -269,14 +272,8 @@ class TimetableProblemBuilder
         $cleared = $eligible[$offering->id] ?? [];
 
         if ($mode !== TeacherSelectionMode::EligibleTeachers) {
-            if (count($leads) === 1) {
+            if ($leads !== []) {
                 return $leads;
-            }
-
-            if (count($leads) > 1) {
-                $warnings[] = "{$label} was left out: it has more than one lead teacher, so none can be fixed. End all but one.";
-
-                return [];
             }
 
             if ($mode === TeacherSelectionMode::FixedAssignments) {

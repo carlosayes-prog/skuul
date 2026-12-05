@@ -69,6 +69,27 @@ class TimetableGenerationTest extends TestCase
         $this->assertNotNull($offering);
     }
 
+    public function test_an_offering_with_two_lead_teachers_offers_both_instead_of_being_left_out(): void
+    {
+        [$period, , $offering] = $this->scenario(assign: false);
+        $this->lessonBlock('08:00', '08:45');
+        $first = $this->teacher();
+        $second = $this->teacher();
+        app(AssignTeacher::class)->assign($offering, $first);
+        app(AssignTeacher::class)->assign($offering, $second);
+
+        foreach ([TeacherSelectionMode::FixedAssignments, TeacherSelectionMode::AssignedThenEligible] as $mode) {
+            $problem = app(TimetableProblemBuilder::class)->build($period, $mode);
+
+            $this->assertEqualsCanonicalizing(
+                ["u{$first->id}", "u{$second->id}"],
+                $problem->payload['requirements'][0]['teacher_ids'],
+                $mode->value,
+            );
+            $this->assertSame([], $problem->warnings, $mode->value);
+        }
+    }
+
     public function test_eligible_mode_offers_every_cleared_teacher(): void
     {
         [$period, , $offering] = $this->scenario(assign: false);
