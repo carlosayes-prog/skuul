@@ -46,7 +46,7 @@ class ApplyGeneratedTimetables
         return DB::transaction(function () use ($period, $problem, $lessons, $mode, $actor): array {
             $warnings = [];
             $assignments = $mode->choosesTeachers()
-                ? $this->assignChosenTeachers($problem, $lessons, $actor, $warnings)
+                ? $this->assignChosenTeachers($problem, $lessons, $mode, $actor, $warnings)
                 : 0;
 
             return [
@@ -58,15 +58,16 @@ class ApplyGeneratedTimetables
     }
 
     /**
-     * Give each offering the teacher the solver picked, unless they already lead it.
+     * Give each offering the teacher the solver picked.
      *
-     * An assignment that is already running is never ended. When the offering
-     * keeps another lead teacher, the warning says so.
+     * When the mode ignores the assigned teachers, the lead teachers the
+     * offering had are ended yesterday, so the chosen one leads from today.
+     * The other modes never end an assignment.
      *
      * @param  array<int, array<string, mixed>>  $lessons
-     * @param  array<int, string>  $warnings
+     * @param  array<int, string>  $warnings  gets a line when lead teachers were replaced
      */
-    private function assignChosenTeachers(GenerationProblem $problem, array $lessons, ?User $actor, array &$warnings): int
+    private function assignChosenTeachers(GenerationProblem $problem, array $lessons, TeacherSelectionMode $mode, ?User $actor, array &$warnings): int
     {
         $chosen = [];
 
@@ -79,18 +80,12 @@ class ApplyGeneratedTimetables
         }
 
         $created = 0;
-        $withOtherLeads = [];
+        $replaced = 0;
+        $yesterday = school_today()->subDay();
 
         foreach ($chosen as $offeringId => $teacherId) {
             $offering = CourseOffering::query()->with('subject')->findOrFail($offeringId);
             $teacher = User::query()->findOrFail($teacherId);
-
-            $others = TeachingAssignment::query()
-                ->where('course_offering_id', $offering->id)
-                ->where('role', TeachingRole::Lead)
-                ->where('user_id', '!=', $teacher->id)
-                ->runningOn()
-                ->exists();
 
             $alreadyRunning = TeachingAssignment::query()
                 ->where('course_offering_id', $offering->id)
@@ -105,17 +100,26 @@ class ApplyGeneratedTimetables
                 $created++;
             }
 
-            if ($others) {
-                $withOtherLeads[$offering->qualifiedName()] = ($withOtherLeads[$offering->qualifiedName()] ?? 0) + 1;
+            if ($mode !== TeacherSelectionMode::EligibleTeachers) {
+                continue;
             }
+
+            $others = TeachingAssignment::query()
+                ->where('course_offering_id', $offering->id)
+                ->where('role', TeachingRole::Lead)
+                ->where('user_id', '!=', $teacher->id)
+                ->runningOn()
+                ->get();
+
+            foreach ($others as $other) {
+                $this->assignTeacher->end($other, $yesterday, $actor);
+            }
+
+            $replaced += $others->isNotEmpty() ? 1 : 0;
         }
 
-        if ($withOtherLeads !== []) {
-            $warnings[] = sprintf(
-                '%d offerings still have another lead teacher. Review who leads them: %s.',
-                array_sum($withOtherLeads),
-                implode(', ', array_keys($withOtherLeads)),
-            );
+        if ($replaced > 0) {
+            $warnings[] = "The lead teacher was replaced in {$replaced} offerings. The earlier assignments ended yesterday.";
         }
 
         return $created;

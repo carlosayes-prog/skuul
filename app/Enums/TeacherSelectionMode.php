@@ -35,7 +35,7 @@ enum TeacherSelectionMode: string
     {
         return match ($this) {
             self::FixedAssignments => 'Every offering needs one lead teacher. Offerings without one are left out and listed.',
-            self::EligibleTeachers => 'Teachers already assigned are ignored. The generator picks one cleared teacher per offering and assigns them. An assignment that already exists is not ended.',
+            self::EligibleTeachers => 'Teachers already assigned are ignored. The generator picks one cleared teacher per offering and assigns them. The lead teachers the offering had are replaced: their assignments end yesterday.',
             self::AssignedThenEligible => 'An offering with lead teachers keeps them. An offering with none gets a cleared teacher, who is assigned.',
         };
     }

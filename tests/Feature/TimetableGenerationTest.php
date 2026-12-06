@@ -190,6 +190,36 @@ class TimetableGenerationTest extends TestCase
             ->exists());
     }
 
+    public function test_choosing_among_cleared_teachers_replaces_the_lead_teacher_the_offering_had(): void
+    {
+        [$period, $section, $offering, $previous] = $this->scenario();
+        $block = $this->lessonBlock('08:00', '08:45');
+        $replacement = $this->teacher();
+        TeacherEligibility::factory()->create(['user_id' => $replacement->id, 'subject_id' => $offering->subject_id]);
+        $this->fakeSolver($this->oneLesson($section, $offering, $replacement, $block));
+
+        $run = app(GenerateTimetables::class)->generate($period, TeacherSelectionMode::EligibleTeachers, 10, $this->admin());
+
+        $this->assertFalse(TeachingAssignment::query()->where('course_offering_id', $offering->id)->forTeacher($previous)->runningOn()->exists());
+        $this->assertTrue(TeachingAssignment::query()->where('course_offering_id', $offering->id)->forTeacher($replacement)->runningOn()->exists());
+        $this->assertTrue(AuditEvent::query()->where('action', AuditAction::TeachingAssignmentEnded)->exists());
+        $this->assertStringContainsString('replaced in 1 offerings', implode(' ', $run->diagnostics));
+    }
+
+    public function test_keeping_assigned_teachers_never_ends_an_assignment(): void
+    {
+        [$period, $section, $offering, $first] = $this->scenario();
+        $second = $this->teacher();
+        app(AssignTeacher::class)->assign($offering, $second);
+        $block = $this->lessonBlock('08:00', '08:45');
+        $this->fakeSolver($this->oneLesson($section, $offering, $second, $block));
+
+        app(GenerateTimetables::class)->generate($period, TeacherSelectionMode::AssignedThenEligible, 10, $this->admin());
+
+        $this->assertTrue(TeachingAssignment::query()->where('course_offering_id', $offering->id)->forTeacher($first)->runningOn()->exists());
+        $this->assertTrue(TeachingAssignment::query()->where('course_offering_id', $offering->id)->forTeacher($second)->runningOn()->exists());
+    }
+
     public function test_an_infeasible_answer_creates_no_timetable_and_keeps_the_run(): void
     {
         [$period] = $this->scenario();
