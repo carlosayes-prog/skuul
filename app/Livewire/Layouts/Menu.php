@@ -259,9 +259,30 @@ class Menu extends Component
             [
                 'type' => 'menu-item',
                 'text' => 'Generate timetables',
-                'icon' => 'list-checks',
+                'icon' => 'sparkles',
                 'route' => 'timetable-generator.index',
                 'visible' => !$user->isParentPortalOnly() && $user->can('generate timetable'),
+            ],
+            [
+                'type' => 'menu-item',
+                'text' => 'School day',
+                'icon' => 'calendar-days',
+                'route' => 'timetable-blocks.index',
+                'visible' => !$user->isParentPortalOnly() && $user->can('manage timetable rules'),
+            ],
+            [
+                'type' => 'menu-item',
+                'text' => 'Teacher rules',
+                'icon' => 'users',
+                'route' => 'timetable-teacher-rules.index',
+                'visible' => !$user->isParentPortalOnly() && $user->can('manage timetable rules'),
+            ],
+            [
+                'type' => 'menu-item',
+                'text' => 'Offering rules',
+                'icon' => 'list-ordered',
+                'route' => 'timetable-offering-rules.index',
+                'visible' => !$user->isParentPortalOnly() && $user->can('manage timetable rules'),
             ],
             [
                 'type' => 'menu-item',

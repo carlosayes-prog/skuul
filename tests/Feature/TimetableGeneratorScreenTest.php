@@ -46,6 +46,23 @@ class TimetableGeneratorScreenTest extends TestCase
         $user->get(route('timetable-offering-rules.index'))->assertOk();
     }
 
+    public function test_the_menu_lists_the_generator_pages_only_for_those_who_may_use_them(): void
+    {
+        $user = $this->authorized_user(['read timetable', 'generate timetable', 'manage timetable rules']);
+
+        $user->get(route('dashboard'))
+            ->assertSee('Generate timetables')
+            ->assertSee('School day')
+            ->assertSee('Teacher rules')
+            ->assertSee('Offering rules');
+
+        $reader = $this->authorized_user(['read timetable']);
+
+        $reader->get(route('dashboard'))
+            ->assertDontSee('Generate timetables')
+            ->assertDontSee('Teacher rules');
+    }
+
     public function test_a_component_refuses_a_direct_call_without_the_permission(): void
     {
         $this->authorized_user(['read timetable']);
