@@ -8,6 +8,7 @@ use App\Livewire\TeacherTimetableRules;
 use App\Livewire\TimetableBlocksManager;
 use App\Livewire\TimetableGeneratorForm;
 use App\Livewire\TimetableOfferingRules;
+use App\Models\Installation;
 use App\Models\CourseOffering;
 use App\Models\TeacherUnavailability;
 use App\Models\TimetableBlock;
@@ -26,6 +27,13 @@ class TimetableGeneratorScreenTest extends TestCase
 {
     use FeatureTestTrait;
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Installation::withoutGlobalScopes()->update(['locale' => 'en']);
+    }
 
     public function test_the_pages_refuse_someone_without_the_permissions(): void
     {

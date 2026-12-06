@@ -13,6 +13,7 @@ use App\Enums\TimetableBlockKind;
 use App\Enums\TimetableGenerationStatus;
 use App\Enums\TimetableStatus;
 use App\Exceptions\TimetableSolverException;
+use App\Models\Installation;
 use App\Models\AcademicCycleSection;
 use App\Models\AcademicPeriod;
 use App\Models\AuditEvent;
@@ -40,6 +41,13 @@ class TimetableGenerationTest extends TestCase
 {
     use FeatureTestTrait;
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Installation::withoutGlobalScopes()->update(['locale' => 'en']);
+    }
 
     public function test_the_problem_holds_blocks_groups_and_the_assigned_teacher(): void
     {
