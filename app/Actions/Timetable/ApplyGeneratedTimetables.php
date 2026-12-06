@@ -119,7 +119,7 @@ class ApplyGeneratedTimetables
         }
 
         if ($replaced > 0) {
-            $warnings[] = __('The lead teacher was replaced in :count offerings. The earlier assignments ended yesterday.', ['count' => $replaced]);
+            $warnings[] = (string) __('The lead teacher was replaced in :count offerings. The earlier assignments ended yesterday.', ['count' => $replaced]);
         }
 
         return $created;

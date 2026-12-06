@@ -277,14 +277,14 @@ class TimetableProblemBuilder
             }
 
             if ($mode === TeacherSelectionMode::FixedAssignments) {
-                $warnings[] = __(':label was left out: it has no lead teacher.', ['label' => $label]);
+                $warnings[] = (string) __(':label was left out: it has no lead teacher.', ['label' => $label]);
 
                 return [];
             }
         }
 
         if ($cleared === []) {
-            $warnings[] = __(':label was left out: no teacher is cleared to teach :subject.', ['label' => $label, 'subject' => $offering->subject->name]);
+            $warnings[] = (string) __(':label was left out: no teacher is cleared to teach :subject.', ['label' => $label, 'subject' => $offering->subject->name]);
         }
 
         return $cleared;
