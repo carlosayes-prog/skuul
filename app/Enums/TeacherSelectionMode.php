@@ -25,18 +25,18 @@ enum TeacherSelectionMode: string
     public function label(): string
     {
         return match ($this) {
-            self::FixedAssignments => 'Use the teachers already assigned',
-            self::EligibleTeachers => 'Choose among the teachers cleared for each subject',
-            self::AssignedThenEligible => 'Keep assigned teachers, choose for the rest',
+            self::FixedAssignments => __('Use the teachers already assigned'),
+            self::EligibleTeachers => __('Choose among the teachers cleared for each subject'),
+            self::AssignedThenEligible => __('Keep assigned teachers, choose for the rest'),
         };
     }
 
     public function description(): string
     {
         return match ($this) {
-            self::FixedAssignments => 'Every offering needs one lead teacher. Offerings without one are left out and listed.',
-            self::EligibleTeachers => 'Teachers already assigned are ignored. The generator picks one cleared teacher per offering and assigns them. The lead teachers the offering had are replaced: their assignments end yesterday.',
-            self::AssignedThenEligible => 'An offering with lead teachers keeps them. An offering with none gets a cleared teacher, who is assigned.',
+            self::FixedAssignments => __('Every offering needs one lead teacher. Offerings without one are left out and listed.'),
+            self::EligibleTeachers => __('Teachers already assigned are ignored. The generator picks one cleared teacher per offering and assigns them. The lead teachers the offering had are replaced: their assignments end yesterday.'),
+            self::AssignedThenEligible => __('An offering with lead teachers keeps them. An offering with none gets a cleared teacher, who is assigned.'),
         };
     }
 

@@ -20,8 +20,8 @@ enum TimetableBlockKind: string
     public function label(): string
     {
         return match ($this) {
-            self::Lesson => 'Lesson',
-            self::Recess => 'Break',
+            self::Lesson => __('Lesson'),
+            self::Recess => __('Break'),
         };
     }
 

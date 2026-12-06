@@ -51,7 +51,7 @@ class TimetableBlocksManager extends Component
             ->exists();
 
         if ($overlaps) {
-            $this->addError('startTime', 'This time overlaps another block. Blocks of one school day cannot overlap.');
+            $this->addError('startTime', __('This time overlaps another block. Blocks of one school day cannot overlap.'));
 
             return;
         }
@@ -67,7 +67,7 @@ class TimetableBlocksManager extends Component
         ]);
 
         $this->reset('name', 'startTime', 'stopTime');
-        session()->flash('success', 'Block added.');
+        session()->flash('success', __('Block added.'));
     }
 
     public function remove(int $blockId): void

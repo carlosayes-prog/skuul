@@ -43,7 +43,7 @@ class TimetableProblemBuilder
             ->get();
 
         if ($blocks->where('kind', TimetableBlockKind::Lesson)->isEmpty()) {
-            return $this->empty(['Set up the school day first: no lesson periods exist.']);
+            return $this->empty([__('Set up the school day first: no lesson periods exist.')]);
         }
 
         $offerings = CourseOffering::query()
@@ -74,7 +74,7 @@ class TimetableProblemBuilder
             $label = $offering->qualifiedName();
 
             if (in_array($offering->roster_mode, [RosterMode::CombinedHomeSections, RosterMode::IndividualRoster], true)) {
-                $warnings[] = "{$label} was left out: offerings with a combined or individual roster are not scheduled yet.";
+                $warnings[] = __(':label was left out: offerings with a combined or individual roster are not scheduled yet.', ['label' => $label]);
 
                 continue;
             }
@@ -85,7 +85,7 @@ class TimetableProblemBuilder
             ));
 
             if ($sectionIds === []) {
-                $warnings[] = "{$label} was left out: it reaches no active section.";
+                $warnings[] = __(':label was left out: it reaches no active section.', ['label' => $label]);
 
                 continue;
             }
@@ -125,7 +125,7 @@ class TimetableProblemBuilder
         }
 
         if ($requirements === []) {
-            return $this->empty([...$warnings, 'There is nothing to schedule.']);
+            return $this->empty([...$warnings, __('There is nothing to schedule.')]);
         }
 
         $groups = [];
@@ -151,7 +151,7 @@ class TimetableProblemBuilder
         if ($emptyGroups->isNotEmpty()) {
             $names = $emptyGroups->pluck('name')->join(', ');
 
-            return $this->empty([...$warnings, "No lesson period applies to: {$names}. Add periods for their level."]);
+            return $this->empty([...$warnings, __('No lesson period applies to: :names. Add periods for their level.', ['names' => $names])]);
         }
 
         $block = fn (TimetableBlock $item): array => [
@@ -277,14 +277,14 @@ class TimetableProblemBuilder
             }
 
             if ($mode === TeacherSelectionMode::FixedAssignments) {
-                $warnings[] = "{$label} was left out: it has no lead teacher.";
+                $warnings[] = __(':label was left out: it has no lead teacher.', ['label' => $label]);
 
                 return [];
             }
         }
 
         if ($cleared === []) {
-            $warnings[] = "{$label} was left out: no teacher is cleared to teach {$offering->subject->name}.";
+            $warnings[] = __(':label was left out: no teacher is cleared to teach :subject.', ['label' => $label, 'subject' => $offering->subject->name]);
         }
 
         return $cleared;

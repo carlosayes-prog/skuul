@@ -38,7 +38,7 @@ class TimetableGeneratorForm extends Component
         $period = $this->period();
 
         if ($period === null) {
-            $this->addError('generate', 'Choose an academic period first.');
+            $this->addError('generate', __('Choose an academic period first.'));
 
             return;
         }

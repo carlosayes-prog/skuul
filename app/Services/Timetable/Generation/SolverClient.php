@@ -38,7 +38,7 @@ class SolverClient
         try {
             $response = $request->post('/solve', $payload);
         } catch (ConnectionException) {
-            throw new TimetableSolverException('The timetable solver did not answer. Check that it is running and that TIMETABLE_SOLVER_URL points to it.');
+            throw new TimetableSolverException(__('The timetable solver did not answer. Check that it is running and that TIMETABLE_SOLVER_URL points to it.'));
         }
 
         $this->failIfRefused($response);
@@ -46,7 +46,7 @@ class SolverClient
         $body = $response->json();
 
         if (!is_array($body) || !is_string($body['status'] ?? null)) {
-            throw new TimetableSolverException('The timetable solver sent an answer Skuul does not understand.');
+            throw new TimetableSolverException(__('The timetable solver sent an answer Skuul does not understand.'));
         }
 
         return [
@@ -67,10 +67,10 @@ class SolverClient
         }
 
         throw new TimetableSolverException(match ($response->status()) {
-            401 => 'The timetable solver refused the token. Set TIMETABLE_SOLVER_TOKEN to the same value on both sides.',
-            422 => 'The timetable solver rejected the data: '.$this->describe($response->json('detail')),
-            503 => 'The timetable solver is running without OR-Tools installed.',
-            default => "The timetable solver failed with status {$response->status()}.",
+            401 => __('The timetable solver refused the token. Set TIMETABLE_SOLVER_TOKEN to the same value on both sides.'),
+            422 => __('The timetable solver rejected the data: :reason', ['reason' => $this->describe($response->json('detail'))]),
+            503 => __('The timetable solver is running without OR-Tools installed.'),
+            default => __('The timetable solver failed with status :status.', ['status' => $response->status()]),
         });
     }
 
@@ -80,7 +80,7 @@ class SolverClient
     private function describe(mixed $detail): string
     {
         if (!is_array($detail)) {
-            return 'unknown reason.';
+            return __('unknown reason.');
         }
 
         $messages = [];
@@ -94,6 +94,6 @@ class SolverClient
             }
         }
 
-        return $messages === [] ? 'unknown reason.' : implode(' ', array_slice($messages, 0, 3));
+        return $messages === [] ? __('unknown reason.') : implode(' ', array_slice($messages, 0, 3));
     }
 }

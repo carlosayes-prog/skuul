@@ -25,9 +25,9 @@ enum TimetableGenerationStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Succeeded => 'Drafts created',
-            self::Infeasible => 'No schedule fits the rules',
-            self::Failed => 'Could not finish',
+            self::Succeeded => __('Drafts created'),
+            self::Infeasible => __('No schedule fits the rules'),
+            self::Failed => __('Could not finish'),
         };
     }
 }

@@ -54,7 +54,7 @@ class TimetableOfferingRules extends Component
             'double_periods' => (int) $rule['doubles'],
         ]);
 
-        session()->flash('success', "{$offering->qualifiedName()} saved.");
+        session()->flash('success', __(':name saved.', ['name' => $offering->qualifiedName()]));
     }
 
     public function render(): View

@@ -57,7 +57,7 @@ class TeacherTimetableRules extends Component
         $blockId = $this->blockId ?: null;
 
         if ($blockId !== null && !TimetableBlock::query()->inSchool()->whereKey($blockId)->exists()) {
-            $this->addError('blockId', 'Choose a block of this school.');
+            $this->addError('blockId', __('Choose a block of this school.'));
 
             return;
         }
@@ -94,7 +94,7 @@ class TeacherTimetableRules extends Component
             ['max_periods_per_day' => $this->maxPerDay, 'max_periods_per_week' => $this->maxPerWeek],
         );
 
-        session()->flash('success', 'Limits saved.');
+        session()->flash('success', __('Limits saved.'));
     }
 
     public function addEligibility(): void
@@ -106,13 +106,13 @@ class TeacherTimetableRules extends Component
         $this->validate(['subjectId' => ['required', 'integer']]);
 
         if (!Subject::query()->inSchool()->whereKey($this->subjectId)->exists()) {
-            $this->addError('subjectId', 'Choose a subject this school teaches.');
+            $this->addError('subjectId', __('Choose a subject this school teaches.'));
 
             return;
         }
 
         if ($this->levelId !== null && !AcademicLevel::query()->where('school_id', current_school_id())->whereKey($this->levelId)->exists()) {
-            $this->addError('levelId', 'Choose a level of this school.');
+            $this->addError('levelId', __('Choose a level of this school.'));
 
             return;
         }
@@ -157,7 +157,7 @@ class TeacherTimetableRules extends Component
 
         $teacher = $this->teacherId === null ? null : $this->findTeacher($this->teacherId);
 
-        abort_if($teacher === null, 422, 'Choose a teacher of this school.');
+        abort_if($teacher === null, 422, __('Choose a teacher of this school.'));
 
         return $teacher;
     }

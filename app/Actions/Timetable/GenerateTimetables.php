@@ -43,7 +43,7 @@ class GenerateTimetables
         ?User $actor = null,
     ): TimetableGenerationRun {
         if ($period->isClosed()) {
-            throw new InvalidValueException('The academic period is closed. Reopen it before you generate timetables.');
+            throw new InvalidValueException(__('The academic period is closed. Reopen it before you generate timetables.'));
         }
 
         $problem = $this->builder->build($period, $mode, $timeLimitSeconds);

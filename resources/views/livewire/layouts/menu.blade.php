@@ -88,7 +88,7 @@ $menuGroups[] = $currentGroup;
                                 <slot:trigger>
                                     <april:sidebar-menu-button type="button" :expand-sidebar="false">
                                         <x-icon :name="'lucide-'.($menuItem['icon'] ?? 'circle')" class="shrink-0" />
-                                        <span>{{$menuItem['text']}}</span>
+                                        <span>{{ __($menuItem['text']) }}</span>
                                         <span class="ml-auto transition-transform group-data-[collapsible=icon]:!hidden"
                                             x-bind:class="{ '-rotate-90': !open }">
                                             <x-lucide-chevron-down class="size-3.5" />
@@ -104,7 +104,7 @@ $menuGroups[] = $currentGroup;
                                                 wire:navigate
                                                 wire:current.exact="bg-sidebar-accent font-medium text-sidebar-accent-foreground">
                                                 <x-icon :name="'lucide-'.($submenu['icon'] ?? 'circle')" class="shrink-0" />
-                                                <span>{{$submenu['text']}}</span>
+                                                <span>{{ __($submenu['text']) }}</span>
                                             </april:sidebar-menu-sub-button>
                                         </april:sidebar-menu-sub-item>
                                         @endif
@@ -119,7 +119,7 @@ $menuGroups[] = $currentGroup;
                                 href="{{route($menuItem['route'], $menuItem['parameters'] ?? [])}}" wire:navigate
                                 wire:current.exact="bg-sidebar-accent font-medium text-sidebar-accent-foreground">
                                 <x-icon :name="'lucide-'.($menuItem['icon'] ?? 'circle')" class="w-4 shrink-0" />
-                                <span>{{$menuItem['text']}}</span>
+                                <span>{{ __($menuItem['text']) }}</span>
                             </april:sidebar-menu-button-link>
                         </april:sidebar-menu-item>
                         @endif
