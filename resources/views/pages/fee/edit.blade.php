@@ -4,9 +4,9 @@
     ['href'=> route('fees.edit', $fee->id), 'text'=> "Edit $fee->name", 'active'],
 ]])
 
-@section('title',  __("Edit $fee->name"))
+@section('title',  __('Edit :name', ['name' => $fee->name]))
 
-@section('page_heading',   __("Edit $fee->name"))
+@section('page_heading',   __('Edit :name', ['name' => $fee->name]))
 
 @section('content', )
     @livewire('edit-fee-form', ['fee' => $fee])

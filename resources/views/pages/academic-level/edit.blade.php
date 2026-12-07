@@ -5,8 +5,8 @@
     ['href' => route('academic-levels.edit', $academicLevel), 'text' => 'Edit', 'active'],
 ]])
 
-@section('title', __("Edit $academicLevel->name"))
-@section('page_heading', __("Edit $academicLevel->name"))
+@section('title', __('Edit :name', ['name' => $academicLevel->name]))
+@section('page_heading', __('Edit :name', ['name' => $academicLevel->name]))
 
 @section('content')
     <april:card class="mx-auto max-w-3xl">

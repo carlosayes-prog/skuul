@@ -5,8 +5,8 @@
     ['href' => route('academic-cycle-sections.edit', $academicCycleSection), 'text' => 'Edit', 'active'],
 ]])
 
-@section('title', __("Edit $academicCycleSection->name"))
-@section('page_heading', __("Edit $academicCycleSection->name"))
+@section('title', __('Edit :name', ['name' => $academicCycleSection->name]))
+@section('page_heading', __('Edit :name', ['name' => $academicCycleSection->name]))
 
 @section('content')
     <april:card class="mx-auto max-w-3xl">

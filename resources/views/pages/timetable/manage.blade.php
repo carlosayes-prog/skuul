@@ -4,8 +4,8 @@
     ['href' => route('timetables.manage', $timetable->id), 'text' => "Build {$timetable->name}", 'active'],
 ]])
 
-@section('title', __("Build {$timetable->name}"))
-@section('page_heading', __("Build {$timetable->name}"))
+@section('title', __('Build :name', ['name' => $timetable->name]))
+@section('page_heading', __('Build :name', ['name' => $timetable->name]))
 
 @section('page_actions')
     <div class="flex flex-wrap items-center gap-3">

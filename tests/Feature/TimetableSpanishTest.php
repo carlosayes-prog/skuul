@@ -64,6 +64,34 @@ class TimetableSpanishTest extends TestCase
         $this->assertSame([], $missing, 'Add these texts to lang/es.json.');
     }
 
+    public function test_every_literal_text_the_application_translates_has_a_spanish_version(): void
+    {
+        $spanish = $this->spanish();
+        $missing = [];
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(base_path('resources/views'), \FilesystemIterator::SKIP_DOTS));
+        $sources = [...iterator_to_array($files, false), ...glob(app_path('{*,*/*,*/*/*}.php'), GLOB_BRACE)];
+
+        foreach ($sources as $file) {
+            $path = (string) $file;
+
+            if (!str_ends_with($path, '.php')) {
+                continue;
+            }
+
+            preg_match_all('/__\(\'((?:[^\'\\\\]|\\\\.)*)\'(?=\s*[,)])/', (string) file_get_contents($path), $matches);
+
+            foreach ($matches[1] as $key) {
+                $literal = str_replace("\\'", "'", $key);
+
+                if (!array_key_exists($literal, $spanish) && preg_match('/^[a-z_]+(\.[a-z_]+)+$/', $literal) !== 1) {
+                    $missing[$literal] = str_replace(base_path().'/', '', $path);
+                }
+            }
+        }
+
+        $this->assertSame([], $missing, 'Add these texts to lang/es.json.');
+    }
+
     public function test_the_menu_entries_of_the_generator_have_a_spanish_version(): void
     {
         $spanish = $this->spanish();

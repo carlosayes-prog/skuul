@@ -4,9 +4,9 @@
     ['href'=> route('timetables.show', $timetable->id), 'text'=> "View $timetable->name", 'active'],
 ]])
 
-@section('title', __("View $timetable->name"))
+@section('title', __('View :name', ['name' => $timetable->name]))
 
-@section('page_heading', __("View $timetable->name") )
+@section('page_heading', __('View :name', ['name' => $timetable->name]) )
 
 @section('content')
     <div class="mb-4 flex flex-wrap items-center gap-3">

@@ -4,9 +4,9 @@
     ['href'=> route('parents.assign-student',$parent->id), 'text'=> "Assign students to $parent->name", 'active'],
 ]])
 
-@section('title',  __("Assign students to $parent->name"))
+@section('title',  __('Assign students to :name', ['name' => $parent->name]))
 
-@section('page_heading', __("Assign students to $parent->name") )
+@section('page_heading', __('Assign students to :name', ['name' => $parent->name]) )
 
 @section('content')
     @livewire('assign-students-to-parent', ['parent' => $parent])

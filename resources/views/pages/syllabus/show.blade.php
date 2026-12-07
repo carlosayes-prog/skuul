@@ -4,9 +4,9 @@
     ['href'=> route('syllabi.show', $syllabus->id), 'text'=> "View $syllabus->name", 'active'],
 ]])
 
-@section('title', __("View $syllabus->name"))
+@section('title', __('View :name', ['name' => $syllabus->name]))
 
-@section('page_heading', __("View $syllabus->name") )
+@section('page_heading', __('View :name', ['name' => $syllabus->name]) )
 
 @section('content')
     @livewire('show-syllabus', ['syllabus' => $syllabus])

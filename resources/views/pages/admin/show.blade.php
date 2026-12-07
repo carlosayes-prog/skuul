@@ -4,9 +4,9 @@
     ['href'=> route('admins.show', $admin->id), 'text'=> "View $admin->name's profile", 'active'],
 ]])
 
-@section('title', __("$admin->name's profile"))
+@section('title', __(':name\'s profile', ['name' => $admin->name]))
 
-@section('page_heading', __("$admin->name's profile") )
+@section('page_heading', __(':name\'s profile', ['name' => $admin->name]) )
 
 @section('content')
     @livewire('show-admin-profile', ['admin' => $admin])

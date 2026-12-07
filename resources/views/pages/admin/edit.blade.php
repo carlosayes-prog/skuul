@@ -3,9 +3,9 @@
         ['href'=> route('admins.index'), 'text'=> 'Administrators' , ],
         ['href'=> route('admins.edit', $admin->id), 'text'=> "Edit $admin->name" , 'active']
 ]])
-@section('title',  __("Edit $admin->name"))
+@section('title',  __('Edit :name', ['name' => $admin->name]))
 
-@section('page_heading',  __("Edit $admin->name"))
+@section('page_heading',  __('Edit :name', ['name' => $admin->name]))
 
 @section('content')
     @livewire('edit-admin-form', ['admin' => $admin])

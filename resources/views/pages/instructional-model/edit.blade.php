@@ -5,7 +5,7 @@
     ['href' => route('academic-years.instructional-model.edit', $academicYear->id), 'text' => 'Teaching setup', 'active'],
 ]])
 
-@section('title', __("Teaching setup for {$academicYear->name}"))
+@section('title', __('Teaching setup for :name', ['name' => $academicYear->name]))
 
 @section('page_heading', __('Teaching setup'))
 

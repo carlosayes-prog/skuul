@@ -4,9 +4,9 @@
     ['href'=> route('custom-timetable-items.index'), 'text'=> 'Custom timetable items'],
     ['href'=> route('custom-timetable-items.edit', $customTimetableItem->id), 'text'=> "Edit $customTimetableItem->name ", 'active'],
 ]])
-@section('title', __("Edit Custom Timetable Item ($customTimetableItem->name) "))
+@section('title', __('Edit Custom Timetable Item (:name)', ['name' => $customTimetableItem->name]))
 
-@section('page_heading', __("Edit Custom Timetable Item ($customTimetableItem->name) "))
+@section('page_heading', __('Edit Custom Timetable Item (:name)', ['name' => $customTimetableItem->name]))
 
 @section('content')
     @livewire('edit-custom-timetable-item-form', ['customTimetableItem'=> $customTimetableItem])

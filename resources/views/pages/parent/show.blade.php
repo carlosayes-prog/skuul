@@ -4,9 +4,9 @@
     ['href'=> route('parents.show', $parent->id), 'text'=> "View $parent->name's profile", 'active'],
 ]])
 
-@section('title', __("$parent->name's profile"))
+@section('title', __(':name\'s profile', ['name' => $parent->name]))
 
-@section('page_heading', __("$parent->name's profile") )
+@section('page_heading', __(':name\'s profile', ['name' => $parent->name]) )
 
 @section('content')
     @livewire('show-parent-profile', ['parent' => $parent])
