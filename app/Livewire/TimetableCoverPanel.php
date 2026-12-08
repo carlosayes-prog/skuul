@@ -64,7 +64,7 @@ class TimetableCoverPanel extends Component
             return;
         }
 
-        session()->flash('success', 'Section timetable draft created from the published template.');
+        session()->flash('success', __('Section timetable draft created from the published template.'));
         $this->redirectRoute('timetables.manage', $override);
     }
 
@@ -114,7 +114,7 @@ class TimetableCoverPanel extends Component
         }
 
         $this->reset('lesson', 'teacherId', 'coverDate', 'reason');
-        $this->notify('Cover recorded without changing the published timetable.');
+        $this->notify(__('Cover recorded without changing the published timetable.'));
     }
 
     public function withdrawCover(int $substitutionId, CreateTimetableSubstitution $createSubstitution): void
@@ -131,7 +131,7 @@ class TimetableCoverPanel extends Component
             return;
         }
 
-        $this->notify('The cover was withdrawn.');
+        $this->notify(__('The cover was withdrawn.'));
     }
 
     public function render(): View

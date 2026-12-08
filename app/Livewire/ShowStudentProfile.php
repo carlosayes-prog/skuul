@@ -116,7 +116,7 @@ class ShowStudentProfile extends Component
 
         $this->statusReason = '';
         $this->managing = '';
-        $this->notify('Enrollment status updated.');
+        $this->notify(__('Enrollment status updated.'));
         $this->refreshEnrollment();
     }
 
@@ -165,7 +165,7 @@ class ShowStudentProfile extends Component
 
         $this->placementReason = '';
         $this->managing = '';
-        $this->notify('Enrollment placement updated.');
+        $this->notify(__('Enrollment placement updated.'));
         $this->refreshEnrollment();
     }
 
@@ -224,7 +224,7 @@ class ShowStudentProfile extends Component
                     reason: $reason,
                     effectiveOn: Carbon::parse($this->campusEffectiveOn),
                 );
-                $message = 'The student now attends the other campus. The enrollment and its history stayed with them.';
+                $message = __('The student now attends the other campus. The enrollment and its history stayed with them.');
             } else {
                 $requestCampusMove->request(
                     enrollment: $this->studentRecord,
@@ -233,7 +233,7 @@ class ShowStudentProfile extends Component
                     reason: $reason,
                     effectiveOn: Carbon::parse($this->campusEffectiveOn),
                 );
-                $message = 'The other campus was asked to take this student. The move happens when they agree.';
+                $message = __('The other campus was asked to take this student. The move happens when they agree.');
             }
         } catch (InvalidValueException $exception) {
             $this->addError('campusCycleSectionId', $exception->getMessage());
@@ -267,13 +267,13 @@ class ShowStudentProfile extends Component
         try {
             $requestCampusMove->cancel($this->openCampusMoveRequest, auth()->user());
         } catch (InvalidValueException $exception) {
-            $this->notify('The other campus already decided this request.', 'danger');
+            $this->notify(__('The other campus already decided this request.'), 'danger');
             $this->refreshEnrollment();
 
             return;
         }
 
-        $this->notify('The campus move request was taken back.');
+        $this->notify(__('The campus move request was taken back.'));
         $this->refreshEnrollment();
     }
 

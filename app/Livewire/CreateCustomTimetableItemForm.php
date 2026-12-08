@@ -36,7 +36,7 @@ class CreateCustomTimetableItemForm extends Component
             return;
         }
 
-        session()->flash('success', "{$item->name} can now go on a timetable.");
+        session()->flash('success', __(':name can now go on a timetable.', ['name' => $item->name]));
         $this->redirectRoute('custom-timetable-items.index');
     }
 

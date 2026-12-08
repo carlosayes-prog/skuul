@@ -95,8 +95,8 @@ class CreateStudentForm extends Component
         }
 
         session()->flash('success', $student->isAwaitingInvitationAcceptance()
-            ? "{$student->name} was admitted. We emailed them a link to set a password."
-            : "{$student->name} was admitted and can sign in with their existing password.");
+            ? __(':name was admitted. We emailed them a link to set a password.', ['name' => $student->name])
+            : __(':name was admitted and can sign in with their existing password.', ['name' => $student->name]));
 
         if (Gate::allows('view', [$student, 'student'])) {
             $this->redirectRoute('students.show', $student);

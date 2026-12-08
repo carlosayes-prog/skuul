@@ -40,8 +40,8 @@ class CreateTeacherForm extends Component
         }
 
         session()->flash('success', $teacher->isAwaitingInvitationAcceptance()
-            ? "{$teacher->name} was added. We emailed them a link to set a password."
-            : "{$teacher->name} was added and can sign in with their existing password.");
+            ? __(':name was added. We emailed them a link to set a password.', ['name' => $teacher->name])
+            : __(':name was added and can sign in with their existing password.', ['name' => $teacher->name]));
 
         if (Gate::allows('view', [$teacher, 'teacher'])) {
             $this->redirectRoute('teachers.show', $teacher);

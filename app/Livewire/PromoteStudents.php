@@ -114,7 +114,7 @@ class PromoteStudents extends Component
         }
 
         $count = count($promotion->students);
-        session()->flash('success', $count === 1 ? 'One learner was moved.' : "{$count} learners were moved.");
+        session()->flash('success', $count === 1 ? __('One learner was moved.') : "{$count} learners were moved.");
 
         if (Gate::allows('view', $promotion)) {
             $this->redirectRoute('students.promotions.show', $promotion);

@@ -82,7 +82,7 @@ class ShowStudentAccount extends Component
             return;
         }
 
-        $this->notify(BrickMoney::ofMinor($applied, config('app.currency'))->formatToLocale(app()->getLocale()).' of credit was used against fees owed.');
+        $this->notify(__(':amount of credit was used against fees owed.', ['amount' => BrickMoney::ofMinor($applied, config('app.currency'))->formatToLocale(app()->getLocale())]));
     }
 
     public function startReversing(int $paymentId): void
@@ -113,7 +113,7 @@ class ShowStudentAccount extends Component
         }
 
         $this->reset('reversingPaymentId', 'reverseReason');
-        $this->notify('The payment was taken back.');
+        $this->notify(__('The payment was taken back.'));
     }
 
     /**
@@ -158,7 +158,7 @@ class ShowStudentAccount extends Component
 
         $this->reset('isRefunding', 'refundAmount', 'refundReason', 'refundReference');
         $this->startNextRecord();
-        $this->notify('The refund was recorded.');
+        $this->notify(__('The refund was recorded.'));
     }
 
     public function startRelieving(int $invoiceId): void
@@ -216,7 +216,7 @@ class ShowStudentAccount extends Component
 
         $this->reset('relievingInvoiceId', 'reliefLineId', 'reliefAmount', 'reliefKind', 'reliefReason');
         $this->startNextRecord();
-        $this->notify('The fee was taken off.');
+        $this->notify(__('The fee was taken off.'));
     }
 
     public function cancel(): void

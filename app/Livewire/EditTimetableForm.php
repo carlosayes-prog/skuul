@@ -55,7 +55,7 @@ class EditTimetableForm extends Component
             'description' => $this->description === '' ? null : $this->description,
         ]);
 
-        session()->flash('success', 'The timetable was saved.');
+        session()->flash('success', __('The timetable was saved.'));
         $this->redirectRoute('timetables.show', $this->timetable);
     }
 

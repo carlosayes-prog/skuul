@@ -203,12 +203,12 @@ class GradebookMarkSheet extends Component
         }
 
         if ($this->getErrorBag()->isNotEmpty()) {
-            $this->notify($saved === 0 ? 'Nothing was saved. Check the marks in red.' : "$saved saved. Check the marks in red.", 'danger');
+            $this->notify($saved === 0 ? __('Nothing was saved. Check the marks in red.') : "$saved saved. Check the marks in red.", 'danger');
 
             return;
         }
 
-        $this->notify($saved === 0 ? 'Nothing changed.' : ($saved === 1 ? 'Mark saved.' : "$saved marks saved."));
+        $this->notify($saved === 0 ? __('Nothing changed.') : ($saved === 1 ? 'Mark saved.' : "$saved marks saved."));
     }
 
     /**
@@ -219,7 +219,7 @@ class GradebookMarkSheet extends Component
         Gate::authorize('publishResult', $this->courseOffering);
 
         if (!$this->acceptsMarks()) {
-            $this->notify('This gradebook takes no results now.', 'danger');
+            $this->notify(__('This gradebook takes no results now.'), 'danger');
 
             return;
         }
@@ -235,7 +235,7 @@ class GradebookMarkSheet extends Component
             return;
         }
 
-        $this->notify('Sent for approval.');
+        $this->notify(__('Sent for approval.'));
     }
 
     public function approveResult(int $resultId, ApproveResult $approveResult): void
@@ -250,7 +250,7 @@ class GradebookMarkSheet extends Component
             return;
         }
 
-        $this->notify('Approved. The result is official now.');
+        $this->notify(__('Approved. The result is official now.'));
     }
 
     public function startRejecting(int $resultId): void
@@ -286,7 +286,7 @@ class GradebookMarkSheet extends Component
         }
 
         $this->stopRejecting();
-        $this->notify('Sent back to the teacher.');
+        $this->notify(__('Sent back to the teacher.'));
     }
 
     public function render(): View

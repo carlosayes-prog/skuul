@@ -89,7 +89,7 @@ class CreateExamForm extends Component
             return;
         }
 
-        session()->flash('success', 'The exam was planned.');
+        session()->flash('success', __('The exam was planned.'));
         $this->redirectRoute('academic-years.show', $period->academic_year_id);
     }
 

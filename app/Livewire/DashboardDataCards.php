@@ -141,12 +141,12 @@ class DashboardDataCards extends Component
         if (!$schoolSetupPhases->acknowledge($school, $actor)) {
             $setupState = $schoolSetupPhases->for($school);
             $this->setupChecklist = $setupState['show_dashboard_card'] ? $setupState : null;
-            $this->notify('Setup needs attention again. Finish the steps it lists first.', 'danger');
+            $this->notify(__('Setup needs attention again. Finish the steps it lists first.'), 'danger');
 
             return;
         }
 
-        session()->flash('success', 'Your school is ready for daily work.');
+        session()->flash('success', __('Your school is ready for daily work.'));
         $this->redirectRoute('dashboard');
     }
 

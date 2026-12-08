@@ -113,7 +113,7 @@ class GraduateStudents extends Component
             return;
         }
 
-        session()->flash('success', $count === 1 ? 'One learner graduated.' : "{$count} learners graduated.");
+        session()->flash('success', $count === 1 ? __('One learner graduated.') : __(':count learners graduated.', ['count' => $count]));
         $this->redirectRoute(Gate::allows('viewAny', Graduation::class) ? 'students.graduations' : 'students.graduate');
     }
 

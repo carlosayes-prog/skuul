@@ -90,7 +90,7 @@ class EditExamForm extends Component
             return;
         }
 
-        session()->flash('success', 'The exam was saved.');
+        session()->flash('success', __('The exam was saved.'));
         $this->redirectRoute('academic-years.show', $period->academic_year_id);
     }
 
