@@ -650,5 +650,7 @@
     "Collected": "Cobrado",
     "In": "Entradas",
     "Out": "Salidas",
-    "Present %": "% de asistencia"
+    "Present %": "% de asistencia",
+    "Teacher schedule": "Horario por docente",
+    "No lesson in a published timetable": "Sin clases en un horario publicado"
 }

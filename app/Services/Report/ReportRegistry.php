@@ -16,6 +16,7 @@ use App\Reports\IncomeStatementReport;
 use App\Reports\ReportCardReport;
 use App\Reports\StudentAgingReport;
 use App\Reports\StudentBalancesReport;
+use App\Reports\TeacherScheduleReport;
 use App\Reports\TranscriptReport;
 use App\Reports\TrialBalanceReport;
 
@@ -44,6 +45,7 @@ class ReportRegistry
         BalanceSheetReport::class,
         BudgetVarianceReport::class,
         ClassListReport::class,
+        TeacherScheduleReport::class,
         ReportCardReport::class,
         TranscriptReport::class,
     ];
