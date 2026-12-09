@@ -8,8 +8,10 @@ use App\Exceptions\InvalidValueException;
 use App\Livewire\Concerns\DispatchesStatusNotifications;
 use App\Models\FinancialPeriod;
 use App\Models\ReportRun;
+use App\Models\Timetable;
 use App\Services\Report\ExportFormatRegistry;
 use App\Services\Report\ReportRegistry;
+use App\Services\Timetable\TeacherSchedules;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -34,12 +36,14 @@ class ReportDesk extends Component
 
     public string $financialPeriodId = '';
 
+    public string $teacherId = '';
+
     public function mount(): void
     {
         Gate::authorize('viewAny', ReportRun::class);
     }
 
-    public function build(RequestReport $requestReport, ReportRegistry $reportRegistry, ExportFormatRegistry $formats): void
+    public function build(RequestReport $requestReport, ReportRegistry $reportRegistry, ExportFormatRegistry $formats, TeacherSchedules $schedules): void
     {
         Gate::authorize('create', ReportRun::class);
 
@@ -47,14 +51,18 @@ class ReportDesk extends Component
             'type' => ['required', Rule::in(array_keys($reportRegistry->availableTo(auth()->user())))],
             'format' => ['required', Rule::in(array_keys($formats->all()))],
             'financialPeriodId' => ['nullable', 'integer', Rule::exists((new FinancialPeriod)->getTable(), 'id')->where('school_id', current_school_id())],
+            'teacherId' => ['nullable', 'integer', Rule::in($schedules->teachers((int) current_school_id())->modelKeys())],
         ], [
             'type.in' => 'Choose a report about data you can read.',
-        ], ['type' => 'report', 'format' => 'shape', 'financialPeriodId' => 'financial period']);
+        ], ['type' => 'report', 'format' => 'shape', 'financialPeriodId' => 'financial period', 'teacherId' => 'teacher']);
 
         try {
             $run = $requestReport->request(
                 type: $this->type,
-                parameters: $this->financialPeriodId === '' ? [] : ['financial_period_id' => (int) $this->financialPeriodId],
+                parameters: [
+                    ...($this->financialPeriodId === '' ? [] : ['financial_period_id' => (int) $this->financialPeriodId]),
+                    ...($this->type === 'teacher-schedule' && $this->teacherId !== '' ? ['user_id' => (int) $this->teacherId] : []),
+                ],
                 actor: auth()->user(),
                 format: $this->format,
             );
@@ -68,7 +76,7 @@ class ReportDesk extends Component
         $this->notify("The report is being built. It is number $run->id.");
     }
 
-    public function render(ReportRegistry $reportRegistry, ExportFormatRegistry $formats): View
+    public function render(ReportRegistry $reportRegistry, ExportFormatRegistry $formats, TeacherSchedules $schedules): View
     {
         $readable = $reportRegistry->availableTo(auth()->user());
 
@@ -87,6 +95,8 @@ class ReportDesk extends Component
             'isBuilding' => $runs->getCollection()->contains(
                 fn (ReportRun $run): bool => in_array($run->status, [ReportStatus::Queued, ReportStatus::Running], true),
             ),
+            'teachers' => $this->type === 'teacher-schedule' ? $schedules->teachers((int) current_school_id()) : collect(),
+            'canPrintSheets' => Gate::allows('viewAny', Timetable::class),
             'financialPeriods' => FinancialPeriod::query()->inSchool()->orderByDesc('starts_on')->get(),
         ]);
     }

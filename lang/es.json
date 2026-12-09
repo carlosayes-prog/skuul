@@ -652,5 +652,11 @@
     "Out": "Salidas",
     "Present %": "% de asistencia",
     "Teacher schedule": "Horario por docente",
-    "No lesson in a published timetable": "Sin clases en un horario publicado"
+    "No lesson in a published timetable": "Sin clases en un horario publicado",
+    "Weekly schedule": "Horario semanal",
+    "No teacher has a running assignment.": "Ningún docente tiene una asignación vigente.",
+    "All teachers": "Todos los docentes",
+    "Prefer paper? Print one sheet per teacher, or only the teacher chosen above.": "¿Prefiere papel? Imprima una hoja por docente, o solo la del docente elegido arriba.",
+    "Print the sheets of all teachers": "Imprimir las hojas de todos los docentes",
+    "Print the sheet of this teacher": "Imprimir la hoja de este docente"
 }

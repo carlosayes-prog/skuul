@@ -7,10 +7,12 @@ use App\Enums\AcademicStructureStatus;
 use App\Enums\InstructionalModel;
 use App\Enums\RosterMode;
 use App\Enums\TimetableStatus;
+use App\Livewire\ReportDesk;
 use App\Models\AcademicCycleSection;
 use App\Models\AcademicPeriod;
 use App\Models\CourseOffering;
 use App\Models\InstructionalModelSetting;
+use App\Models\ReportRun;
 use App\Models\Subject;
 use App\Models\TeachingAssignment;
 use App\Models\Timetable;
@@ -22,6 +24,7 @@ use App\Reports\TeacherScheduleReport;
 use App\Traits\FeatureTestTrait;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
@@ -117,6 +120,101 @@ class TeacherScheduleReportTest extends TestCase
         app()->setLocale('es');
 
         $this->assertSame(['Docente', 'Día', 'Inicia', 'Termina', 'Clase', 'Horario'], app(TeacherScheduleReport::class)->columns());
+    }
+
+    public function test_the_sheets_print_one_section_for_each_teacher(): void
+    {
+        $user = $this->authorized_user(['read timetable']);
+        $this->twoTeachersWithLessons();
+
+        $user->get(route('timetable-teacher-sheets.show'))
+            ->assertOk()
+            ->assertSee('Ms Okafor')
+            ->assertSee('Ms Zane')
+            ->assertSee('Algebra B · Mathematics')
+            ->assertSee('09:00 – 10:00');
+    }
+
+    public function test_the_sheets_can_be_narrowed_to_one_teacher(): void
+    {
+        $user = $this->authorized_user(['read timetable']);
+        [$okafor] = $this->twoTeachersWithLessons();
+
+        $user->get(route('timetable-teacher-sheets.show', ['teacher' => $okafor->id]))
+            ->assertOk()
+            ->assertSee('Ms Okafor')
+            ->assertDontSee('Ms Zane');
+    }
+
+    public function test_a_person_who_is_not_a_teacher_has_no_sheet(): void
+    {
+        $user = $this->authorized_user(['read timetable']);
+        $this->twoTeachersWithLessons();
+
+        $user->get(route('timetable-teacher-sheets.show', ['teacher' => 999999]))->assertNotFound();
+    }
+
+    public function test_the_sheets_need_permission_to_read_timetables(): void
+    {
+        $user = $this->authorized_user(['read student']);
+
+        $user->get(route('timetable-teacher-sheets.show'))->assertForbidden();
+    }
+
+    public function test_the_report_desk_asks_for_one_teacher_when_one_is_chosen(): void
+    {
+        $this->authorized_user(['create report', 'read report', 'read timetable']);
+        [$okafor] = $this->twoTeachersWithLessons();
+
+        Livewire::test(ReportDesk::class)
+            ->set('type', 'teacher-schedule')
+            ->set('teacherId', (string) $okafor->id)
+            ->call('build')
+            ->assertHasNoErrors();
+
+        $this->assertSame(['user_id' => $okafor->id], ReportRun::query()->firstOrFail()->parameters);
+    }
+
+    public function test_the_report_desk_asks_for_every_teacher_when_none_is_chosen(): void
+    {
+        $this->authorized_user(['create report', 'read report', 'read timetable']);
+        $this->twoTeachersWithLessons();
+
+        Livewire::test(ReportDesk::class)
+            ->set('type', 'teacher-schedule')
+            ->call('build')
+            ->assertHasNoErrors();
+
+        $this->assertNull(ReportRun::query()->firstOrFail()->parameters);
+    }
+
+    public function test_the_report_desk_refuses_a_teacher_of_another_school(): void
+    {
+        $this->authorized_user(['create report', 'read report', 'read timetable']);
+        $this->twoTeachersWithLessons();
+
+        Livewire::test(ReportDesk::class)
+            ->set('type', 'teacher-schedule')
+            ->set('teacherId', '999999')
+            ->call('build')
+            ->assertHasErrors('teacherId');
+
+        $this->assertSame(0, ReportRun::count());
+    }
+
+    /**
+     * @return array{User, User}
+     */
+    private function twoTeachersWithLessons(): array
+    {
+        $algebra = $this->offering('Mathematics', 'Algebra B');
+        $history = $this->offering('History', null);
+        $okafor = $this->teacherOf($algebra, 'Ms Okafor');
+        $zane = $this->teacherOf($history, 'Ms Zane');
+        $this->subjectTimetable($algebra, 'Algebra B times', '09:00', '10:00');
+        $this->subjectTimetable($history, 'History times', '11:00', '12:00');
+
+        return [$okafor, $zane];
     }
 
     private function offering(string $subjectName, ?string $name): CourseOffering

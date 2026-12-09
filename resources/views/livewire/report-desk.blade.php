@@ -11,7 +11,7 @@
                 <div class="grid gap-3 sm:grid-cols-3">
                     <div>
                         <label for="type" class="text-sm text-muted-foreground">Report</label>
-                        <select id="type" wire:model="type" required class="{{ $controlClasses }}" {{ field_error_bindings('type') }}>
+                        <select id="type" wire:model.live="type" required class="{{ $controlClasses }}" {{ field_error_bindings('type') }}>
                             <option value="">Choose a report</option>
                             @foreach ($reports as $key => $title)
                                 <option value="{{ $key }}">{{ $title }}</option>
@@ -38,7 +38,25 @@
                         </select>
                         <x-field-error name="financialPeriodId" class="mt-1" />
                     </div>
+                    @if ($type === 'teacher-schedule')
+                        <div>
+                            <label for="teacher_id" class="text-sm text-muted-foreground">{{ __('Teacher') }}</label>
+                            <select id="teacher_id" wire:model="teacherId" class="{{ $controlClasses }}" {{ field_error_bindings('teacherId') }}>
+                                <option value="">{{ __('All teachers') }}</option>
+                                @foreach ($teachers as $teacher)
+                                    <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
+                                @endforeach
+                            </select>
+                            <x-field-error name="teacherId" class="mt-1" />
+                        </div>
+                    @endif
                 </div>
+                @if ($type === 'teacher-schedule' && $canPrintSheets)
+                    <p class="text-sm text-muted-foreground">
+                        {{ __('Prefer paper? Print one sheet per teacher, or only the teacher chosen above.') }}
+                        <a class="underline" href="{{ route('timetable-teacher-sheets.show', $teacherId === '' ? [] : ['teacher' => $teacherId]) }}" target="_blank" rel="noopener">{{ $teacherId === '' ? __('Print the sheets of all teachers') : __('Print the sheet of this teacher') }}</a>
+                    </p>
+                @endif
                 <div class="flex justify-end">
                     <april:button type="submit" class="h-11 select-none" wire:loading.attr="disabled" wire:target="build">
                         <x-lucide-play class="mr-2 size-4" />Build it

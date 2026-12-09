@@ -3,9 +3,7 @@
 namespace App\Reports;
 
 use App\Contracts\Report;
-use App\Models\TeachingAssignment;
-use App\Models\User;
-use App\Services\Timetable\PersonalWeek;
+use App\Services\Timetable\TeacherSchedules;
 use Illuminate\Support\Collection;
 
 /**
@@ -13,7 +11,7 @@ use Illuminate\Support\Collection;
  */
 class TeacherScheduleReport implements Report
 {
-    public function __construct(private PersonalWeek $week) {}
+    public function __construct(private TeacherSchedules $schedules) {}
 
     /**
      * Get the name people choose the report by.
@@ -61,30 +59,23 @@ class TeacherScheduleReport implements Report
     public function rows(array $parameters = []): Collection
     {
         $schoolId = (int) ($parameters['school_id'] ?? current_school_id());
-
-        $teachers = User::query()
-            ->whereIn('id', TeachingAssignment::inSchool($schoolId)
-                ->runningOn()
-                ->when(isset($parameters['user_id']), fn ($query) => $query->where('user_id', (int) $parameters['user_id']))
-                ->select('user_id'))
-            ->orderBy('name')
-            ->get();
+        $teacherId = isset($parameters['user_id']) ? (int) $parameters['user_id'] : null;
 
         /** @var Collection<int, array<int, mixed>> $rows */
         $rows = new Collection;
 
-        foreach ($teachers as $teacher) {
-            $days = $this->week->of($this->week->timetablesOfTeacher($teacher, $schoolId), $teacher, lessonsOnly: true);
+        foreach ($this->schedules->of($schoolId, $teacherId) as $schedule) {
+            $name = $schedule['teacher']->name;
 
-            if ($days === []) {
-                $rows->push([$teacher->name, null, null, null, __('No lesson in a published timetable'), null]);
+            if ($schedule['days'] === []) {
+                $rows->push([$name, null, null, null, __('No lesson in a published timetable'), null]);
 
                 continue;
             }
 
-            foreach ($days as $day) {
+            foreach ($schedule['days'] as $day) {
                 foreach ($day['lessons'] as $lesson) {
-                    $rows->push([$teacher->name, $day['weekday'], $lesson['start'], $lesson['stop'], $lesson['name'], $lesson['timetable']]);
+                    $rows->push([$name, $day['weekday'], $lesson['start'], $lesson['stop'], $lesson['name'], $lesson['timetable']]);
                 }
             }
         }
