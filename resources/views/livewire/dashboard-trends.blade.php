@@ -34,7 +34,7 @@
                                 </span>
                             @endif
                         </p>
-                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Weekly attendance rate') }}" :data="$attendanceWeeks" :config="['rate' => ['label' => 'Present %', 'color' => 'var(--chart-2)']]" xKey="week" type="area" height="200" :showLegend="false" />
+                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Weekly attendance rate') }}" :data="$attendanceWeeks" :config="['rate' => ['label' => __('Present %'), 'color' => 'var(--chart-2)']]" xKey="week" type="area" height="200" :showLegend="false" />
                     </div>
                 @endif
 
@@ -52,7 +52,7 @@
                             <span class="text-3xl font-semibold tabular-nums">{{ money_text($collectedTotal) }}</span>
                             <span class="text-sm tabular-nums text-muted-foreground">of {{ money_text($billedTotal) }} billed</span>
                         </p>
-                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Fees billed and collected by month') }}" :data="$fees" :config="['billed' => ['label' => 'Billed', 'color' => 'hsl(var(--muted-foreground) / 0.45)'], 'collected' => ['label' => 'Collected', 'color' => 'var(--chart-2)']]" xKey="month" type="bar" height="200" />
+                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Fees billed and collected by month') }}" :data="$fees" :config="['billed' => ['label' => __('Billed'), 'color' => 'hsl(var(--muted-foreground) / 0.45)'], 'collected' => ['label' => __('Collected'), 'color' => 'var(--chart-2)']]" xKey="month" type="bar" height="200" />
                     </div>
                 @endif
 
@@ -100,7 +100,7 @@
                             <span @class(['text-3xl font-semibold tabular-nums', 'text-destructive' => $net < 0])>{{ $net < 0 ? '−' : '' }}{{ money_text(abs($net)) }}</span>
                             <span class="text-sm tabular-nums text-muted-foreground">{{ money_text($cashIn) }} in · {{ money_text($cashOut) }} out</span>
                         </p>
-                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Money received and spent by month') }}" :data="$cash" :config="['received' => ['label' => 'In', 'color' => 'var(--chart-2)'], 'spent' => ['label' => 'Out', 'color' => 'var(--chart-5)']]" xKey="month" type="bar" height="200" />
+                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Money received and spent by month') }}" :data="$cash" :config="['received' => ['label' => __('In'), 'color' => 'var(--chart-2)'], 'spent' => ['label' => __('Out'), 'color' => 'var(--chart-5)']]" xKey="month" type="bar" height="200" />
                     </div>
                 @endif
 
@@ -150,7 +150,7 @@
                             <span class="text-3xl font-semibold tabular-nums">{{ $thisWeek }}</span>
                             <span class="text-sm tabular-nums text-muted-foreground">this week · {{ $incidentWeeks->sum('incidents') }} in 8 weeks</span>
                         </p>
-                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Incidents per week') }}" :data="$incidents" :config="['incidents' => ['label' => 'Incidents', 'color' => 'var(--chart-5)']]" xKey="week" type="bar" height="200" :showLegend="false" />
+                        <april:chart class="{{ $chartClass }} mt-4" label="{{ __('Incidents per week') }}" :data="$incidents" :config="['incidents' => ['label' => __('Incidents'), 'color' => 'var(--chart-5)']]" xKey="week" type="bar" height="200" :showLegend="false" />
                     </div>
                 @endif
             </div>

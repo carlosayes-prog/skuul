@@ -645,5 +645,10 @@
     "Marked :title as :status.": ":title se marcó como :status.",
     ":amount of credit was used against fees owed.": "Se usaron :amount de saldo a favor contra las cuotas adeudadas.",
     "The student now attends the other campus. The enrollment and its history stayed with them.": "El estudiante ahora asiste a la otra sede. La matrícula y su historial quedaron con él.",
-    "The other campus was asked to take this student. The move happens when they agree.": "Se pidió a la otra sede que reciba a este estudiante. El traslado ocurre cuando acepte."
+    "The other campus was asked to take this student. The move happens when they agree.": "Se pidió a la otra sede que reciba a este estudiante. El traslado ocurre cuando acepte.",
+    "Billed": "Facturado",
+    "Collected": "Cobrado",
+    "In": "Entradas",
+    "Out": "Salidas",
+    "Present %": "% de asistencia"
 }
