@@ -68,8 +68,8 @@ class TeacherScheduleReportTest extends TestCase
         $rows = app(TeacherScheduleReport::class)->rows(['school_id' => $this->workingSchool()->id]);
 
         $this->assertSame(['Ms Okafor', 'Ms Zane'], $rows->pluck(0)->all());
-        $this->assertSame(['09:00', '10:00', 'Algebra B · Mathematics', 'Algebra B times'], array_slice($rows[0], 2));
-        $this->assertSame('11:00', $rows[1][2]);
+        $this->assertSame(['09:00 – 10:00', 'Algebra B · Mathematics (Algebra B times)'], array_slice($rows[0], 1, 2));
+        $this->assertSame('11:00 – 12:00', $rows[1][1]);
     }
 
     public function test_a_teacher_without_a_published_timetable_still_appears(): void
@@ -82,7 +82,7 @@ class TeacherScheduleReportTest extends TestCase
 
         $this->assertCount(1, $rows);
         $this->assertSame('Ms Lone', $rows[0][0]);
-        $this->assertSame('No lesson in a published timetable', $rows[0][4]);
+        $this->assertSame('No lesson in a published timetable', $rows[0][1]);
     }
 
     public function test_the_report_can_be_narrowed_to_one_teacher(): void
@@ -115,11 +115,26 @@ class TeacherScheduleReportTest extends TestCase
         $this->assertStringContainsString('Algebra B', $csv);
     }
 
+    public function test_each_lesson_sits_under_its_day_in_the_grid(): void
+    {
+        $offering = $this->offering('Mathematics', 'Algebra B');
+        $this->teacherOf($offering, 'Ms Okafor');
+        $this->subjectTimetable($offering, 'Algebra B times', '09:00', '10:00');
+        $monday = app(TeacherScheduleReport::class)->columns()[2];
+
+        $rows = app(TeacherScheduleReport::class)->rows(['school_id' => $this->workingSchool()->id]);
+
+        $this->assertSame('Monday', $monday);
+        $this->assertSame('Algebra B · Mathematics (Algebra B times)', $rows[0][2]);
+        $this->assertNull($rows[0][3]);
+        $this->assertCount(count(app(TeacherScheduleReport::class)->columns()), $rows[0]);
+    }
+
     public function test_the_headings_follow_the_language(): void
     {
         app()->setLocale('es');
 
-        $this->assertSame(['Docente', 'Día', 'Inicia', 'Termina', 'Clase', 'Horario'], app(TeacherScheduleReport::class)->columns());
+        $this->assertSame(['Docente', 'Hora', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Otros días'], app(TeacherScheduleReport::class)->columns());
     }
 
     public function test_the_sheets_print_one_section_for_each_teacher(): void
